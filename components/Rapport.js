@@ -28,8 +28,8 @@ export default function Rapport({ informations, sources }) {
         <button className="btn sec" onClick={exportWord}>Exporter en Word</button>
       </div>
       <div className="report" id="rapport">
-        <div style={{ fontSize: 12, color: "#5b6675" }}>ARPCE · Observatoire de veille stratégique · Diffusion interne</div>
-        <h2 style={{ fontSize: 20, margin: "6px 0" }}>{TYPES[type]}</h2>
+        <div style={{ borderTop: "6px solid #b73e33", paddingTop: 10, fontSize: 12, color: "#b73e33", fontWeight: 600 }}>ARPCE · Observatoire de veille stratégique · Diffusion interne</div>
+        <h2 style={{ fontSize: 20, margin: "6px 0", color: "#8e2f27" }}>{TYPES[type]}</h2>
         <div style={{ fontSize: 12.5, color: "#5b6675" }}>Édité le {formatDate(aujourdhui)} · {items.length} information(s)</div>
         {inclureNonValide && <p style={{ color: "#b42318", fontSize: 12.5 }}>Version de démonstration : contient des informations non encore validées par l'ARPCE.</p>}
         {Object.entries(DOMAINES).map(([d, label]) => {

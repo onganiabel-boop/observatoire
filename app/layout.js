@@ -1,7 +1,7 @@
 import "./globals.css";
 import Nav from "../components/Nav";
 import { getInformations, modeBase } from "../lib/repo";
-export const metadata = { title: "Observatoire de veille ARPCE (prototype)", robots: { index: false, follow: false } };
+export const metadata = { title: "Observatoire de veille stratégique · ARPCE", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
 export default async function RootLayout({ children }) {
   const informations = await getInformations();
@@ -12,6 +12,7 @@ export default async function RootLayout({ children }) {
         <div className="shell">
           <Nav />
           <div className="main">
+            <div className="flag" />
             <div className="top">
               <form action="/veille"><input name="q" placeholder="Rechercher un texte, une référence, un opérateur…" /></form>
               <a className="bell" href="/alertes">Notifications ({nbAlertes})</a>
