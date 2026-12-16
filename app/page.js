@@ -1,7 +1,10 @@
 import Link from "next/link";
-import { informations, textes, sources, DOMAINES, formatDate, sourceById } from "../lib/data";
+import { DOMAINES, formatDate } from "../lib/data";
+import { getInformations, getTextes, getSources } from "../lib/repo";
 import { Prio, Dom } from "../components/Badges";
-export default function Dashboard() {
+export default async function Dashboard() {
+  const [informations, textes, sources] = await Promise.all([getInformations(), getTextes(), getSources()]);
+  const sourceById = (id) => sources.find((s) => s.id === id) || { nom: id };
   const alertes = informations.filter((i) => ["CRITIQUE", "ÉLEVÉE"].includes(i.priorite));
   const aValider = informations.filter((i) => i.workflow === "a_valider").length;
   const parDomaine = Object.keys(DOMAINES).map((d) => [d, informations.filter((i) => i.domaine === d).length]);

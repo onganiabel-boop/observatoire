@@ -2,10 +2,11 @@
 import { useState, useMemo } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { informations, DOMAINES, PRIORITES, formatDate, sourceById, sources } from "../lib/data";
+import { DOMAINES, PRIORITES, formatDate } from "../lib/data";
 import { Prio, Verif, Dom, Flux } from "./Badges";
 const norm = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-export default function Veille() {
+export default function Veille({ informations, sources }) {
+  const sourceById = (id) => sources.find((s) => s.id === id) || { nom: id };
   const sp = useSearchParams();
   const [q, setQ] = useState(sp.get("q") || "");
   const [dom, setDom] = useState("");
@@ -19,7 +20,7 @@ export default function Veille() {
     .filter((i) => !src || i.source === src)
     .filter((i) => !acteur || i.acteurs.includes(acteur))
     .filter((i) => !q || norm([i.titre, i.resume, i.pays, ...i.acteurs, ...i.faits].join(" ")).includes(norm(q)))
-    .sort((a, b) => b.datePublication.localeCompare(a.datePublication)), [q, dom, prio, src, acteur]);
+    .sort((a, b) => b.datePublication.localeCompare(a.datePublication)), [q, dom, prio, src, acteur, informations]);
   return (
     <>
       <h1>Centre de veille</h1>

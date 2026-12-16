@@ -1,13 +1,14 @@
 import { notFound } from "next/navigation";
-import { informations, infoById, sourceById, formatDate, DOMAINES, VERIFICATION, WORKFLOW } from "../../../lib/data";
+import { formatDate, DOMAINES, VERIFICATION, WORKFLOW } from "../../../lib/data";
+import { getInformation, getSources, getValidations } from "../../../lib/repo";
 import { Prio } from "../../../components/Badges";
 import ValidationBox from "../../../components/ValidationBox";
-export function generateStaticParams() { return informations.map((i) => ({ id: i.id })); }
 export default async function Fiche({ params }) {
   const { id } = await params;
-  const i = infoById(id);
+  const i = await getInformation(id);
   if (!i) notFound();
-  const s = sourceById(i.source);
+  const [sources, validations] = await Promise.all([getSources(), getValidations(id)]);
+  const s = sources.find((x) => x.id === i.source) || { nom: i.source, fiabilite: "?" };
   return (
     <>
       <div className="row" style={{ marginBottom: 8 }}><Prio p={i.priorite} /><span className="tag">{DOMAINES[i.domaine]} · {i.sousTheme}</span></div>
@@ -30,7 +31,7 @@ export default async function Fiche({ params }) {
           </div>
           {i.referenceAConfirmer && <p className="na" style={{ marginTop: 12 }}>{i.referenceAConfirmer}</p>}
         </div>
-        <ValidationBox prioriteIA={i.prioriteIA} />
+        <ValidationBox id={i.id} prioriteIA={i.prioriteIA} prioriteActuelle={i.priorite} workflow={i.workflow} reglementaire={i.domaine === "reglementaire"} validations={validations.map((v) => ({ ...v, created_at: new Date(v.created_at).toISOString() }))} />
       </div>
       <div className="ia">
         <strong>Analyse générée par IA</strong>

@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { indicateurs } from "../../lib/data";
-export default function Marche() {
+import { getIndicateurs } from "../../lib/repo";
+export default async function Marche() {
+  const indicateurs = await getIndicateurs();
   return (
     <>
       <h1>Observatoire du marché (V2)</h1>

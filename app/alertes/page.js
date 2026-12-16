@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { informations, PRIORITES, formatDate, DOMAINES } from "../../lib/data";
+import { PRIORITES, formatDate, DOMAINES } from "../../lib/data";
+import { getInformations } from "../../lib/repo";
 import { Prio } from "../../components/Badges";
 const NIVEAUX = {
   CRITIQUE: "Événement susceptible d'affecter immédiatement le secteur ou la continuité des services.",
@@ -7,7 +8,8 @@ const NIVEAUX = {
   MOYENNE: "Évolution présentant un intérêt réglementaire, technologique ou économique.",
   FAIBLE: "Information générale à conserver pour référence.",
 };
-export default function Alertes() {
+export default async function Alertes() {
+  const informations = await getInformations();
   return (
     <>
       <h1>Alertes et notifications</h1>

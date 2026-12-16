@@ -1,8 +1,10 @@
 import "./globals.css";
 import Nav from "../components/Nav";
-import { informations, DATE_COLLECTE, formatDate } from "../lib/data";
+import { getInformations, modeBase } from "../lib/repo";
 export const metadata = { title: "Observatoire de veille ARPCE (prototype)", robots: { index: false, follow: false } };
-export default function RootLayout({ children }) {
+export const dynamic = "force-dynamic";
+export default async function RootLayout({ children }) {
+  const informations = await getInformations();
   const nbAlertes = informations.filter((i) => ["CRITIQUE", "ÉLEVÉE"].includes(i.priorite)).length;
   return (
     <html lang="fr">
@@ -15,7 +17,7 @@ export default function RootLayout({ children }) {
               <a className="bell" href="/alertes">Notifications ({nbAlertes})</a>
             </div>
             <div className="banner">
-              Prototype Phase 2. Contenu réel limité à quelques informations collectées manuellement le {formatDate(DATE_COLLECTE)} ; la collecte automatique et la validation humaine ne sont pas encore actives. Les analyses IA ne sont pas validées par l'ARPCE.
+              Version de travail (phase 3). {modeBase ? "Données enregistrées en base." : "Mode hors ligne : données statiques."} Contenu réel limité à quelques informations collectées manuellement ; la collecte automatique n'est pas encore active. Les analyses IA ne valent pas validation par l'ARPCE.
             </div>
             <div className="content">{children}</div>
           </div>

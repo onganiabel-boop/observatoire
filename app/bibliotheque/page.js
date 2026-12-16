@@ -1,5 +1,7 @@
-import { textes, formatDate } from "../../lib/data";
-export default function Bibliotheque() {
+import { formatDate } from "../../lib/data";
+import { getTextes } from "../../lib/repo";
+export default async function Bibliotheque() {
+  const textes = await getTextes();
   const t = [...textes].sort((a, b) => b.datePublication.localeCompare(a.datePublication));
   return (
     <>
