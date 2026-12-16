@@ -19,7 +19,7 @@ export default async function RootLayout({ children }) {
               <a className="bell" href="/alertes" aria-label={`Alertes : ${nbAlertes}`}><span className="hide-sm">Notifications</span><span className="show-sm">Alertes</span> ({nbAlertes})</a>
             </div>
             <div className="banner">
-              Version de travail (phase 3). {modeBase ? "Données enregistrées en base." : "Mode hors ligne : données statiques."} Contenu réel limité à quelques informations collectées manuellement ; la collecte automatique n'est pas encore active. Les analyses IA ne valent pas validation par l'ARPCE.
+              Version de travail (phase 4). {modeBase ? "Données enregistrées en base." : "Mode hors ligne : données statiques."} Collecte automatique quotidienne des flux RSS, analysée par IA puis soumise à validation. Les analyses IA ne valent pas validation par l'ARPCE.
             </div>
             <div className="content">{children}</div>
           </div>

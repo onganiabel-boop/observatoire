@@ -9,6 +9,7 @@
     "migrate": "node scripts/migrate.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.22.0",
     "@neondatabase/serverless": "^1.2.2",
     "next": "16.5.2",
     "react": "19.3.1",

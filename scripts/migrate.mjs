@@ -62,13 +62,28 @@ const ddl = [
 for (const q of ddl) await sql.query(q);
 await sql.query(`ALTER TABLE observatoire.sources ADD COLUMN IF NOT EXISTS specialisation TEXT`);
 await sql.query(`ALTER TABLE observatoire.sources ADD COLUMN IF NOT EXISTS collecte_active BOOLEAN DEFAULT FALSE`);
+// Phase 4 : collecte automatique
+for (const c of ["rss_url TEXT", "rss_candidats TEXT[] DEFAULT '{}'", "derniere_collecte TIMESTAMPTZ", "dernier_statut TEXT"])
+  await sql.query(`ALTER TABLE observatoire.sources ADD COLUMN IF NOT EXISTS ${c}`);
+await sql.query(`CREATE TABLE IF NOT EXISTS observatoire.collecte_vus (
+  empreinte TEXT PRIMARY KEY, url TEXT NOT NULL, source_id TEXT REFERENCES observatoire.sources(id),
+  titre TEXT, pertinent BOOLEAN, motif TEXT, vu_le TIMESTAMPTZ DEFAULT now())`);
 
 // Registre des sources : synchronisé à chaque déploiement (ajout ou mise à jour, jamais de suppression)
 for (const s of sources) {
-  await sql`INSERT INTO observatoire.sources (id, nom, url, type, pays, fiabilite, specialisation)
-    VALUES (${s.id}, ${s.nom}, ${s.url}, ${s.type}, ${s.pays}, ${s.fiabilite}, ${s.specialisation ?? null})
+  await sql`INSERT INTO observatoire.sources (id, nom, url, type, pays, fiabilite, specialisation, rss_candidats, collecte_active)
+    VALUES (${s.id}, ${s.nom}, ${s.url}, ${s.type}, ${s.pays}, ${s.fiabilite}, ${s.specialisation ?? null}, ${s.rss_candidats ?? []}, TRUE)
     ON CONFLICT (id) DO UPDATE SET nom = EXCLUDED.nom, url = EXCLUDED.url, type = EXCLUDED.type,
-      pays = EXCLUDED.pays, fiabilite = EXCLUDED.fiabilite, specialisation = EXCLUDED.specialisation`;
+      pays = EXCLUDED.pays, fiabilite = EXCLUDED.fiabilite, specialisation = EXCLUDED.specialisation,
+      rss_candidats = EXCLUDED.rss_candidats`;
+}
+// Activation initiale de la collecte (une seule fois ; ensuite le choix par source est conservé)
+const [{ act }] = await sql`SELECT count(*)::int AS act FROM observatoire.journal_audit WHERE action = 'activation_collecte'`;
+if (act === 0) {
+  await sql`UPDATE observatoire.sources SET collecte_active = TRUE`;
+  await sql`INSERT INTO observatoire.journal_audit (acteur, action, objet, details)
+    VALUES ('systeme', 'activation_collecte', 'sources', ${JSON.stringify({ phase: 4, sources: sources.length })})`;
+  console.log("[migrate] Collecte automatique activée sur toutes les sources.");
 }
 
 const [{ n }] = await sql`SELECT count(*)::int AS n FROM observatoire.informations`;
