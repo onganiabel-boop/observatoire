@@ -9,6 +9,7 @@ const LIENS = [
   ["/validation", "À valider"],
   ["/alertes", "Alertes"],
   ["/rapports", "Rapports"],
+  ["/sources", "Sources"],
   ["/marche", "Marché (V2)"],
 ];
 export default function Nav() {

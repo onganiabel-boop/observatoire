@@ -60,6 +60,16 @@ const ddl = [
 ];
 
 for (const q of ddl) await sql.query(q);
+await sql.query(`ALTER TABLE observatoire.sources ADD COLUMN IF NOT EXISTS specialisation TEXT`);
+await sql.query(`ALTER TABLE observatoire.sources ADD COLUMN IF NOT EXISTS collecte_active BOOLEAN DEFAULT FALSE`);
+
+// Registre des sources : synchronisé à chaque déploiement (ajout ou mise à jour, jamais de suppression)
+for (const s of sources) {
+  await sql`INSERT INTO observatoire.sources (id, nom, url, type, pays, fiabilite, specialisation)
+    VALUES (${s.id}, ${s.nom}, ${s.url}, ${s.type}, ${s.pays}, ${s.fiabilite}, ${s.specialisation ?? null})
+    ON CONFLICT (id) DO UPDATE SET nom = EXCLUDED.nom, url = EXCLUDED.url, type = EXCLUDED.type,
+      pays = EXCLUDED.pays, fiabilite = EXCLUDED.fiabilite, specialisation = EXCLUDED.specialisation`;
+}
 
 const [{ n }] = await sql`SELECT count(*)::int AS n FROM observatoire.informations`;
 if (n === 0) {
