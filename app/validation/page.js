@@ -9,7 +9,7 @@ export default async function Validation() {
     <>
       <h1>File de validation</h1>
       <p className="lead">Aucune information n'entre dans un bulletin sans validation. {liste.length} information(s) en attente.</p>
-      <table>
+      <div className="tablewrap"><table>
         <thead><tr><th>Priorité</th><th>Information</th><th>Domaine</th><th>Niveau requis</th><th>Publié le</th></tr></thead>
         <tbody>
           {liste.map((i) => (
@@ -22,7 +22,7 @@ export default async function Validation() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </>
   );
 }

@@ -7,7 +7,7 @@ export default async function Bibliotheque() {
     <>
       <h1>Bibliothèque réglementaire</h1>
       <p className="lead">Référentiel des textes congolais, communautaires et internationaux, classés par date. Chargement initial à compléter avec la Direction juridique.</p>
-      <table>
+      <div className="tablewrap"><table>
         <thead><tr><th>Référence</th><th>Intitulé</th><th>Type</th><th>Organisation</th><th>Date</th><th>Thème</th><th>Statut</th><th>Vérification</th></tr></thead>
         <tbody>
           {t.map((x) => (
@@ -18,7 +18,7 @@ export default async function Bibliotheque() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <div className="card" style={{ marginTop: 16 }}>
         <h2>À inventorier</h2>
         <ul style={{ margin: 0 }}>

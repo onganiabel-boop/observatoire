@@ -6,7 +6,7 @@ export default async function Marche() {
     <>
       <h1>Observatoire du marché (V2)</h1>
       <p className="lead">Module prévu en V2. Aperçu : quelques indicateurs publics sourcés ; les données ARPCE (abonnés, trafic, revenus par opérateur) restent à intégrer.</p>
-      <table>
+      <div className="tablewrap"><table>
         <thead><tr><th>Indicateur</th><th>Valeur</th><th>Période</th><th>Source</th></tr></thead>
         <tbody>
           {indicateurs.map((x, k) => (
@@ -18,7 +18,7 @@ export default async function Marche() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
       <p style={{ color: "var(--quiet)", fontSize: 12.5, marginTop: 12 }}>Aucune comparaison entre opérateurs n'est affichée tant que les données ne sont pas disponibles et comparables.</p>
     </>
   );

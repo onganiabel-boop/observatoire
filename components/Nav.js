@@ -1,4 +1,5 @@
 "use client";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 const LIENS = [
@@ -12,24 +13,31 @@ const LIENS = [
 ];
 export default function Nav() {
   const p = usePathname();
+  const [ouvert, setOuvert] = useState(false);
+  useEffect(() => { setOuvert(false); }, [p]);
   return (
-    <nav className="side">
+    <nav className={"side" + (ouvert ? " open" : "")}>
       <div className="brandbar">
         {/* Logo officiel servi depuis le site de l'ARPCE */}
-        <img src="https://www.arpce.cg/images/logo/logo.jpg" alt="Logo de l'ARPCE" onError={(e) => { e.currentTarget.style.display = "none"; }} />
-        <div>
+        <span className="logobox" role="img" aria-label="Logo de l'ARPCE" />
+        <div style={{ flex: 1 }}>
           <div className="logo" style={{ padding: 0 }}>Observatoire de veille</div>
           <div className="sub" style={{ padding: 0 }}>ARPCE · Congo-Brazzaville</div>
         </div>
+        <button className="burger" aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={ouvert} onClick={() => setOuvert(!ouvert)}>
+          {ouvert ? "✕" : "☰"}
+        </button>
       </div>
-      {LIENS.map(([href, label]) => {
-        const active = href === "/" ? p === "/" : p.startsWith(href);
-        return (
-          <Link key={href} href={href} className={(active ? "active " : "") + (href === "/marche" ? "v2" : "")}>
-            {label}
-          </Link>
-        );
-      })}
+      <div className="links">
+        {LIENS.map(([href, label]) => {
+          const active = href === "/" ? p === "/" : p.startsWith(href);
+          return (
+            <Link key={href} href={href} className={(active ? "active " : "") + (href === "/marche" ? "v2" : "")}>
+              {label}
+            </Link>
+          );
+        })}
+      </div>
     </nav>
   );
 }
