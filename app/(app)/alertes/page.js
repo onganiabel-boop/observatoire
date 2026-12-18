@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { PRIORITES, formatDate, DOMAINES } from "../../lib/data";
-import { getInformations } from "../../lib/repo";
-import { Prio } from "../../components/Badges";
+import { PRIORITES, formatDate, DOMAINES } from "../../../lib/data";
+import { getInformations } from "../../../lib/repo";
+import { Prio } from "../../../components/Badges";
 const NIVEAUX = {
   CRITIQUE: "Événement susceptible d'affecter immédiatement le secteur ou la continuité des services.",
   "ÉLEVÉE": "Évolution importante nécessitant une attention rapide de l'ARPCE.",

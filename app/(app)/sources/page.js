@@ -1,5 +1,5 @@
-import { getSources, getDerniereCollecte, modeBase } from "../../lib/repo";
-import BoutonCollecte from "../../components/BoutonCollecte";
+import { getSources, getDerniereCollecte, modeBase } from "../../../lib/repo";
+import BoutonCollecte from "../../../components/BoutonCollecte";
 export const maxDuration = 300;
 const FIAB = { A: "A : source primaire officielle", B: "B : presse spécialisée ou organisation reconnue", C: "C : source secondaire à recouper", D: "D : non vérifiée" };
 const dt = (d) => d ? new Date(d).toLocaleString("fr-FR", { timeZone: "Africa/Brazzaville", dateStyle: "short", timeStyle: "short" }) : "—";

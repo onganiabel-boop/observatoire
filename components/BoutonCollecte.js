@@ -1,6 +1,6 @@
 "use client";
 import { useActionState } from "react";
-import { lancerCollecte } from "../app/sources/actions";
+import { lancerCollecte } from "../app/(app)/sources/actions";
 
 export default function BoutonCollecte() {
   const [etat, action, enCours] = useActionState(lancerCollecte, null);

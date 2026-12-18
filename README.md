@@ -14,7 +14,7 @@ npm install
 npm run dev
 ```
 
-Secrets (jamais dans le code) : `ANTHROPIC_API_KEY`, `DATABASE_URL`, configurés comme variables chiffrées dans Vercel.
+Secrets (jamais dans le code) : `ANTHROPIC_API_KEY`, `DATABASE_URL`, `CRON_SECRET`, `ACCES_MOT_DE_PASSE` (mot de passe partagé d'accès à l'application ; sans lui, l'accès reste ouvert en local), configurés comme variables chiffrées dans Vercel.
 
 ## Règles de fiabilité
 

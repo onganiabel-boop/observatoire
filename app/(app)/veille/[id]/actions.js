@@ -1,7 +1,7 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { enregistrerValidation } from "../../../lib/repo";
-import { PRIORITES } from "../../../lib/data";
+import { enregistrerValidation } from "../../../../lib/repo";
+import { PRIORITES } from "../../../../lib/data";
 
 export async function valider(_etat, form) {
   const id = String(form.get("id") || "");

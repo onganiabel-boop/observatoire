@@ -1,6 +1,6 @@
 "use server";
 import { revalidatePath } from "next/cache";
-import { collecter } from "../../lib/collecte";
+import { collecter } from "../../../lib/collecte";
 
 export async function lancerCollecte() {
   try {

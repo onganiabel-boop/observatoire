@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { getIndicateurs } from "../../lib/repo";
+import { getIndicateurs } from "../../../lib/repo";
 export default async function Marche() {
   const indicateurs = await getIndicateurs();
   return (

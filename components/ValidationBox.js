@@ -1,7 +1,7 @@
 "use client";
 import { useActionState } from "react";
 import { PRIORITES, WORKFLOW } from "../lib/data";
-import { valider } from "../app/veille/[id]/actions";
+import { valider } from "../app/(app)/veille/[id]/actions";
 
 const DECISIONS = { valide: "Validé", corrige: "Corrigé", rejete: "Rejeté" };
 
