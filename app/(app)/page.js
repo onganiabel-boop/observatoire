@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { DOMAINES, formatDate } from "../lib/data";
-import { getInformations, getTextes, getSources } from "../lib/repo";
-import { Prio, Dom } from "../components/Badges";
+import { DOMAINES, formatDate } from "../../lib/data";
+import { getInformations, getTextes, getSources } from "../../lib/repo";
+import { Prio, Dom } from "../../components/Badges";
 export default async function Dashboard() {
   const [informations, textes, sources] = await Promise.all([getInformations(), getTextes(), getSources()]);
   const sourceById = (id) => sources.find((s) => s.id === id) || { nom: id };

@@ -1,8 +1,8 @@
 import { notFound } from "next/navigation";
-import { formatDate, DOMAINES, VERIFICATION, WORKFLOW } from "../../../lib/data";
-import { getInformation, getSources, getValidations } from "../../../lib/repo";
-import { Prio } from "../../../components/Badges";
-import ValidationBox from "../../../components/ValidationBox";
+import { formatDate, DOMAINES, VERIFICATION, WORKFLOW } from "../../../../lib/data";
+import { getInformation, getSources, getValidations } from "../../../../lib/repo";
+import { Prio } from "../../../../components/Badges";
+import ValidationBox from "../../../../components/ValidationBox";
 export default async function Fiche({ params }) {
   const { id } = await params;
   const i = await getInformation(id);

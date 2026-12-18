@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { formatDate } from "../../lib/data";
-import { getInformations } from "../../lib/repo";
-import { Prio, Dom } from "../../components/Badges";
+import { formatDate } from "../../../lib/data";
+import { getInformations } from "../../../lib/repo";
+import { Prio, Dom } from "../../../components/Badges";
 export default async function Validation() {
   const informations = await getInformations();
   const liste = informations.filter((i) => i.workflow === "a_valider");
