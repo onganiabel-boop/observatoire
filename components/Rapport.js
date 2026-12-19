@@ -1,6 +1,8 @@
 "use client";
 import { useState } from "react";
 import { DOMAINES, formatDate } from "../lib/data";
+import PageHead from "./PageHead";
+import Icone from "./Icones";
 const TYPES = { quotidien: "Bulletin quotidien", hebdo: "Synthèse hebdomadaire", mensuel: "Rapport mensuel", note: "Note d'analyse stratégique", theme: "Rapport thématique" };
 export default function Rapport({ informations, sources }) {
   const sourceById = (id) => sources.find((s) => s.id === id) || { nom: id };
@@ -19,13 +21,12 @@ export default function Rapport({ informations, sources }) {
   };
   return (
     <>
-      <h1>Générateur de rapports</h1>
-      <p className="lead">Choisissez un gabarit, puis exportez en PDF (impression) ou en Word.</p>
-      <div className="row noprint" style={{ marginBottom: 16 }}>
+      <PageHead eyebrow="Production" ico="rapport" titre="Générateur de rapports" lead="Choisissez un gabarit, puis exportez en PDF (impression) ou en Word. Seules les informations validées sont incluses par défaut." />
+      <div className="toolbar row noprint">
         <select value={type} onChange={(e) => setType(e.target.value)} style={{ width: 260 }}>{Object.entries(TYPES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <label className="row" style={{ gap: 6 }}><input type="checkbox" checked={inclureNonValide} onChange={(e) => setInclure(e.target.checked)} /> Inclure les informations non validées (version de travail)</label>
-        <button className="btn" onClick={() => window.print()}>Exporter en PDF</button>
-        <button className="btn sec" onClick={exportWord}>Exporter en Word</button>
+        <label className="inline row" style={{ gap: 8, flex: 1 }}><input type="checkbox" checked={inclureNonValide} onChange={(e) => setInclure(e.target.checked)} /> Inclure les informations non validées (version de travail)</label>
+        <button className="btn" onClick={() => window.print()}><Icone nom="imprimer" taille={15} />Exporter en PDF</button>
+        <button className="btn sec" onClick={exportWord}><Icone nom="doc" taille={15} />Exporter en Word</button>
       </div>
       <div className="report" id="rapport">
         <div style={{ borderTop: "6px solid #b73e33", paddingTop: 10, fontSize: 12, color: "#b73e33", fontWeight: 600 }}>ARPCE · Observatoire de veille stratégique · Diffusion interne</div>

@@ -6,10 +6,10 @@ export default function Formulaire({ suite }) {
   return (
     <form action={action} className="login-form">
       <input type="hidden" name="suite" value={suite} />
-      <label htmlFor="motdepasse">Mot de passe d'accès</label>
+      <label htmlFor="motdepasse" style={{ display: "block" }}>Mot de passe d'accès</label>
       <input id="motdepasse" name="motdepasse" type="password" autoComplete="current-password" required autoFocus />
       {etat?.erreur && <p className="login-err" role="alert">{etat.erreur}</p>}
-      <button className="btn" type="submit" disabled={enCours}>{enCours ? "Vérification…" : "Accéder à l'observatoire"}</button>
+      <button className="btn" type="submit" disabled={enCours}>{enCours ? <><span className="spin" />Vérification…</> : "Accéder à l'observatoire"}</button>
     </form>
   );
 }

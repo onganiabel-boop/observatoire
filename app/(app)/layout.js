@@ -1,23 +1,11 @@
-import Nav from "../../components/Nav";
+import AppShell from "../../components/AppShell";
 import { getInformations, modeBase } from "../../lib/repo";
 export const dynamic = "force-dynamic";
 export default async function AppLayout({ children }) {
   const informations = await getInformations();
-  const nbAlertes = informations.filter((i) => ["CRITIQUE", "ÉLEVÉE"].includes(i.priorite)).length;
-  return (
-        <div className="shell">
-          <Nav />
-          <div className="main">
-            <div className="flag" />
-            <div className="top">
-              <form action="/veille"><input name="q" placeholder="Rechercher un texte, une référence, un opérateur…" /></form>
-              <a className="bell" href="/alertes" aria-label={`Alertes : ${nbAlertes}`}><span className="hide-sm">Notifications</span><span className="show-sm">Alertes</span> ({nbAlertes})</a>
-            </div>
-            <div className="banner">
-              Version de travail (phase 4). {modeBase ? "Données enregistrées en base." : "Mode hors ligne : données statiques."} Collecte automatique quotidienne des flux RSS, analysée par IA puis soumise à validation. Les analyses IA ne valent pas validation par l'ARPCE.
-            </div>
-            <div className="content">{children}</div>
-          </div>
-        </div>
-  );
+  const compteurs = {
+    alertes: informations.filter((i) => ["CRITIQUE", "ÉLEVÉE"].includes(i.priorite) && i.workflow !== "rejete").length,
+    aValider: informations.filter((i) => i.workflow === "a_valider").length,
+  };
+  return <AppShell compteurs={compteurs} modeBase={modeBase}>{children}</AppShell>;
 }
