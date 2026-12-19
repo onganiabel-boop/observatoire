@@ -87,12 +87,13 @@ export default function AppShell({ compteurs, modeBase, children }) {
           <button className="icon-btn burger" aria-label={ouvert ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={ouvert} onClick={() => setOuvert(!ouvert)}>
             <Icone nom={ouvert ? "fermer" : "menu"} />
           </button>
-          <form action="/veille" className="search" role="search">
+          <span className="agence">Agence de Régulation des Postes et des Communications Électroniques</span>
+          <form action="/veille" className="search" role="search" style={{ marginLeft: "auto" }}>
             <Icone nom="recherche" taille={16} />
             <input ref={recherche} name="q" placeholder="Rechercher un texte, un opérateur, une référence…" aria-label="Rechercher" />
             <span className="kbd">Ctrl K</span>
           </form>
-          <div className="top-r">
+          <div className="top-r" style={{ marginLeft: 0 }}>
             <Horloge />
             <Link className="icon-btn" href="/alertes" aria-label={`Alertes : ${compteurs.alertes}`}>
               <Icone nom="cloche" />

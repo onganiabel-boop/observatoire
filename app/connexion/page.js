@@ -7,9 +7,9 @@ export default async function Connexion({ searchParams }) {
     <div className="login">
       <div className="login-art">
         <div className="orbit" aria-hidden="true"><span /><span /><span /></div>
-        <div className="row" style={{ gap: 12 }}>
+        <div className="row" style={{ gap: 14, alignItems: "flex-start" }}>
           <span className="logobox" role="img" aria-label="Logo de l'ARPCE" />
-          <div><div className="brand-t">ARPCE</div><div className="brand-s">République du Congo</div></div>
+          <div style={{ paddingTop: 18 }}><div className="brand-t">ARPCE</div><div className="brand-s">République du Congo</div></div>
         </div>
         <div>
           <h2>Observatoire de veille stratégique</h2>
@@ -20,7 +20,7 @@ export default async function Connexion({ searchParams }) {
             <div><Icone nom="bouclier" />Validation humaine systématique et journal d'audit inaltérable</div>
           </div>
         </div>
-        <div className="small" style={{ color: "#d9a8a1" }}>Diffusion interne · Autorité de Régulation des Postes et des Communications Électroniques</div>
+        <div className="small" style={{ color: "#fde1dc" }}>Diffusion interne · Autorité de Régulation des Postes et des Communications Électroniques</div>
       </div>
       <div className="login-side">
         <div className="login-box">

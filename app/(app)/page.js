@@ -58,7 +58,8 @@ export default async function Dashboard() {
           <div>
             <div className="eyebrow"><Icone nom="globe" taille={14} /> Veille stratégique · secteur des communications électroniques</div>
             <h1>{salut}, bienvenue sur l'observatoire</h1>
-            <p style={{ textTransform: "none" }}>Nous sommes le {dateLongue}. {aValider > 0 ? `${aValider} information(s) attendent votre validation` : "La file de validation est à jour"}{alertes.length ? ` et ${alertes.length} alerte(s) demandent une attention particulière.` : "."}</p>
+            <p>Nous sommes le {dateLongue}. {aValider > 0 ? `${aValider} information(s) attendent votre validation` : "La file de validation est à jour"}{alertes.length ? ` et ${alertes.length} alerte(s) demandent une attention particulière.` : "."}</p>
+            <div className="dots" aria-hidden="true"><span /><span /><span /></div>
           </div>
           <div className="hero-actions">
             <Link href="/validation" className="btn white"><Icone nom="valider" taille={16} />Traiter la file{aValider ? ` (${aValider})` : ""}</Link>
@@ -139,7 +140,7 @@ export default async function Dashboard() {
           </div>
         </div>
         <div className="card">
-          <div className="card-h"><div className="card-t"><span className="chip-ico"><Icone nom="livre" taille={16} /></span><h2>Bibliothèque réglementaire</h2></div><Link href="/bibliotheque" className="more">Voir tout <Icone nom="fleche" taille={14} /></Link></div>
+          <div className="card-h"><div className="card-t"><span className="chip-ico"><Icone nom="livre" taille={16} /></span><h2>Textes de référence</h2></div><Link href="/bibliotheque" className="more">Voir tout <Icone nom="fleche" taille={14} /></Link></div>
           {textes.slice(0, 5).map((t) => (
             <a key={t.id} href={t.url} target="_blank" rel="noreferrer" className="item">
               <div className="t row" style={{ gap: 6 }}>{t.reference} <Icone nom="externe" taille={13} className="muted" /></div>
