@@ -2,6 +2,7 @@
 // Exécutée à chaque build Vercel. Sans DATABASE_URL (build local), elle est ignorée.
 import { neon } from "@neondatabase/serverless";
 import { sources, informations, textes, indicateurs } from "../lib/data.js";
+import { empreinte } from "../lib/collecte.js";
 
 const url = process.env.DATABASE_URL;
 if (!url) {
@@ -93,31 +94,47 @@ if (n === 0) {
     await sql`INSERT INTO observatoire.sources (id, nom, url, type, pays, fiabilite)
       VALUES (${s.id}, ${s.nom}, ${s.url}, ${s.type}, ${s.pays}, ${s.fiabilite}) ON CONFLICT (id) DO NOTHING`;
   }
-  for (const i of informations) {
-    await sql`INSERT INTO observatoire.informations
+  for (const t of textes) {
+    await sql`INSERT INTO observatoire.textes (id, reference, intitule, type, organisation, date_publication, statut, theme, url, verification)
+      VALUES (${t.id}, ${t.reference}, ${t.intitule}, ${t.type}, ${t.organisation}, ${t.datePublication}, ${t.statut},
+       ${t.theme}, ${t.url}, ${t.verification}) ON CONFLICT (id) DO NOTHING`;
+  }
+  await sql`INSERT INTO observatoire.journal_audit (acteur, action, objet, details)
+    VALUES ('systeme', 'chargement_initial', 'base', ${JSON.stringify({ informations: informations.length, textes: textes.length })})`;
+}
+
+// Fiches saisies manuellement dans lib/data.js : ajoutées si absentes. Une fiche déjà en base n'est jamais
+// modifiée, ce qui préserve les validations. L'URL est marquée « vue » pour que la collecte ne la reprenne pas.
+const presentes = await sql`SELECT id, empreinte FROM observatoire.informations`;
+const connues = new Set(presentes.flatMap((r) => [r.id, r.empreinte]));
+for (const i of informations.filter((x) => !connues.has(x.id) && !connues.has(x.url))) {
+  await sql.transaction([
+    sql`INSERT INTO observatoire.informations
       (id, titre, domaine, sous_theme, pays, acteurs, date_publication, date_publication_note, date_collecte,
        source_id, url, urls_complementaires, priorite, priorite_ia, verification, workflow, resume, impact_congo,
        reference_a_confirmer, empreinte)
       VALUES (${i.id}, ${i.titre}, ${i.domaine}, ${i.sousTheme}, ${i.pays}, ${i.acteurs}, ${i.datePublication},
        ${i.datePublicationNote ?? null}, ${i.dateCollecte}, ${i.source}, ${i.url}, ${i.urlsComplementaires ?? []},
        ${i.priorite}, ${i.prioriteIA}, ${i.verification}, ${i.workflow}, ${i.resume}, ${i.impactCongo},
-       ${i.referenceAConfirmer ?? null}, ${i.url})
-      ON CONFLICT (id) DO NOTHING`;
-    await sql`INSERT INTO observatoire.analyses (information_id, auteur, modele, version_prompt, faits, interpretations, hypotheses)
-      VALUES (${i.id}, 'IA', 'Claude (saisie initiale)', 'v0',
-       ${JSON.stringify(i.faits)}, ${JSON.stringify(i.interpretations)}, ${JSON.stringify(i.hypotheses)})`;
-  }
-  for (const t of textes) {
-    await sql`INSERT INTO observatoire.textes (id, reference, intitule, type, organisation, date_publication, statut, theme, url, verification)
-      VALUES (${t.id}, ${t.reference}, ${t.intitule}, ${t.type}, ${t.organisation}, ${t.datePublication}, ${t.statut},
-       ${t.theme}, ${t.url}, ${t.verification}) ON CONFLICT (id) DO NOTHING`;
-  }
+       ${i.referenceAConfirmer ?? null}, ${i.url})`,
+    sql`INSERT INTO observatoire.analyses (information_id, auteur, modele, version_prompt, faits, interpretations, hypotheses)
+      VALUES (${i.id}, 'IA', 'Claude (saisie manuelle)', 'v0',
+       ${JSON.stringify(i.faits)}, ${JSON.stringify(i.interpretations)}, ${JSON.stringify(i.hypotheses)})`,
+    sql`INSERT INTO observatoire.collecte_vus (empreinte, url, source_id, titre, pertinent, motif)
+      VALUES (${empreinte(i.url)}, ${i.url}, ${i.source}, ${i.titre}, TRUE, 'Fiche saisie manuellement')
+      ON CONFLICT (empreinte) DO NOTHING`,
+    sql`INSERT INTO observatoire.journal_audit (acteur, action, objet, details)
+      VALUES ('systeme', 'ajout_fiche_manuelle', ${i.id}, ${JSON.stringify({ source: i.source, url: i.url })})`,
+  ]);
+  console.log(`[migrate] Fiche ajoutée : ${i.id}`);
+}
+
+// Les indicateurs référencent les fiches : chargés après elles, sur base vide uniquement
+if (n === 0) {
   for (const x of indicateurs) {
     await sql`INSERT INTO observatoire.indicateurs (libelle, valeur, periode, source_information_id)
       VALUES (${x.libelle}, ${x.valeur}, ${x.periode}, ${x.source})`;
   }
-  await sql`INSERT INTO observatoire.journal_audit (acteur, action, objet, details)
-    VALUES ('systeme', 'chargement_initial', 'base', ${JSON.stringify({ informations: informations.length, textes: textes.length })})`;
 }
 const [{ c }] = await sql`SELECT count(*)::int AS c FROM observatoire.informations`;
 console.log(`[migrate] OK : ${c} information(s) en base.`);
